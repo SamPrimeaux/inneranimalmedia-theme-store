@@ -1,0 +1,54 @@
+{
+  "schema": "agentsam.package.v1",
+  "id": "theme-pragmatics",
+  "class": "theme",
+  "name": "@inneranimalmedia/theme-pragmatics",
+  "version": "0.1.0",
+  "purpose": "A data-driven studio and portfolio theme: one token file, a closed set of editable sections, lit 3D scenes and case studies built from blocks. Ships fictional sample content only.",
+  "status": "preview",
+  "catalog_status": "needs-review",
+  "registry": {
+    "kind": "npm",
+    "name": "@inneranimalmedia/theme-pragmatics",
+    "public_claim": false
+  },
+  "install": [
+    {
+      "type": "npm",
+      "package": "@inneranimalmedia/theme-pragmatics",
+      "command": "npm install @inneranimalmedia/theme-pragmatics"
+    }
+  ],
+  "languages": [
+    "javascript"
+  ],
+  "topics": [
+    "theme",
+    "portfolio",
+    "studio",
+    "3d"
+  ],
+  "use_when": [
+    "a studio, agency or portfolio site is needed",
+    "case studies must be editable without a developer"
+  ],
+  "avoid_when": [
+    "a store with a deep catalogue is the main job"
+  ],
+  "commands": [
+    {
+      "name": "build",
+      "command": "npm run build"
+    }
+  ],
+  "execution_domains": [],
+  "evidence": {
+    "directory": "packages/theme-pragmatics",
+    "readme": "packages/theme-pragmatics/README.md",
+    "purpose_source": "package-manifest-description"
+  },
+  "review_required": [
+    "status",
+    "registry.public_claim"
+  ]
+}

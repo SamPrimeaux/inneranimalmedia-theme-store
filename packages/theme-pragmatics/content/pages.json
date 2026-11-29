@@ -1,0 +1,162 @@
+{
+  "schema": "agentsam.pragmatics.content.v1",
+  "note": "Fictional sample content. Every name, sentence and link below is a placeholder that exists to be replaced in the editor. Nothing here describes a real person, company or customer.",
+  "globals": {
+    "header": {
+      "content": { "brand": "Pragmatics", "brand_href": "index.html", "menu_label": "Menu", "close_label": "Close" },
+      "blocks": { "links": [
+        { "label": "Work", "href": "work.html" },
+        { "label": "Services", "href": "services.html" },
+        { "label": "About", "href": "about.html" },
+        { "label": "Contact", "href": "contact.html" }
+      ] }
+    },
+    "footer": {
+      "content": { "cta_text": "Let us build the next one.", "cta_label": "Start a project", "cta_href": "contact.html", "explore_heading": "Explore", "elsewhere_heading": "Elsewhere", "legal": "Your studio, your city", "copyright": "Copyright" },
+      "blocks": {
+        "explore": [
+          { "label": "Work", "href": "work.html" },
+          { "label": "Services", "href": "services.html" },
+          { "label": "About", "href": "about.html" },
+          { "label": "Contact", "href": "contact.html" }
+        ],
+        "elsewhere": [
+          { "label": "Your first link", "href": "#" },
+          { "label": "Your second link", "href": "#" }
+        ]
+      }
+    }
+  },
+  "workItems": [
+    { "title": "Oak and Ember Coffee", "outcome": "An online shop that sells out its roast of the week.", "tags": "Commerce, Websites", "href": "case-oak-and-ember.html", "tone": "a", "scene_shape": "orbs", "scene_seed": "11" },
+    { "title": "Brightwater Clinic", "outcome": "A calmer way to find a clinic and book a visit.", "tags": "Websites, Branding", "href": "case-brightwater.html", "tone": "b", "scene_shape": "ring", "scene_seed": "21" },
+    { "title": "Northgate Labs", "outcome": "A product site for a tool that engineers actually read.", "tags": "Platform, Websites", "href": "case-northgate.html", "tone": "c", "scene_shape": "pills", "scene_seed": "31" },
+    { "title": "Lumen Cooperative", "outcome": "One identity for twelve small member shops.", "tags": "Branding, Commerce", "href": "case-lumen.html", "tone": "dark", "scene_shape": "orbs", "scene_seed": "41" }
+  ],
+  "pages": [
+    {
+      "slug": "index", "file": "index.html", "title": "Home", "description": "A studio site built from sections you can edit.",
+      "sections": [
+        { "def": "hero-statement", "content": { "heading": "We design and build websites people remember.", "sub": "A small studio for brands that want a site as considered as the work behind it.", "cta_label": "See the work", "cta_href": "work.html", "scene_seed": "5" } },
+        { "def": "work-index", "content": { "eyebrow": "Selected work", "heading": "Recent projects.", "filter_all": "All", "view_label": "View case study" }, "blocks": { "items": "@workItems" } },
+        { "def": "service-tiles", "content": { "eyebrow": "What we do", "heading": "Services, in plain words.", "tone": "neutral" }, "blocks": { "tiles": [
+          { "title": "Brand and identity", "text": "A name, a mark and a voice that work on a shop sign and a phone screen alike.", "tone": "a", "scene_shape": "orbs", "scene_seed": "12" },
+          { "title": "Websites", "text": "Fast pages built from a small set of sections, so edits are quick and nothing breaks.", "tone": "b", "scene_shape": "ring", "scene_seed": "13" },
+          { "title": "Online stores", "text": "Catalogues, carts and checkout that stay honest about prices and plain about shipping.", "tone": "c", "scene_shape": "pills", "scene_seed": "14" },
+          { "title": "Product design", "text": "Interfaces for tools and dashboards, drawn from real tasks rather than feature lists.", "tone": "dark", "scene_shape": "ring", "scene_seed": "15" },
+          { "title": "Content systems", "text": "Models and templates so a team can publish without asking for a developer.", "tone": "a", "scene_shape": "pills", "scene_seed": "16" },
+          { "title": "Care and support", "text": "Updates, monitoring and a person to call when something needs a hand.", "tone": "b", "scene_shape": "orbs", "scene_seed": "17" }
+        ] } },
+        { "def": "logo-wall", "content": { "eyebrow": "Trusted by" }, "blocks": { "logos": [
+          { "label": "Oak and Ember" }, { "label": "Brightwater" }, { "label": "Northgate" }, { "label": "Lumen" },
+          { "label": "Fieldnote" }, { "label": "Tidewalk" }, { "label": "Harbor Row" }, { "label": "Alder Street" }
+        ] } },
+        { "def": "feature-split", "content": { "eyebrow": "Approach", "heading": "Built to be edited, not rebuilt.", "body": "Every page is a short stack of sections. Change the words, swap a picture, reorder a block, and publish. The structure holds because the design does the heavy lifting.", "link_label": "How we work", "link_href": "about.html", "tone": "neutral", "scene_shape": "ring", "scene_seed": "9" } },
+        { "def": "faq", "content": { "eyebrow": "Questions", "heading": "Before you write to us." }, "blocks": { "questions": [
+          { "question": "How long does a project take?", "answer": "Most sites take six to ten weeks from first call to launch. We give a written schedule before we start." },
+          { "question": "Can we edit the site ourselves?", "answer": "Yes. Every page is made of sections with plain fields, so text, images and links change without code." },
+          { "question": "Do you work with small teams?", "answer": "That is most of our work. We fit the scope to the size of the team that will look after the site." },
+          { "question": "What does it cost?", "answer": "We quote a fixed price after one conversation. The quote lists what is included and what is not." }
+        ] } },
+        { "def": "contact-form", "content": { "eyebrow": "Contact", "heading": "Tell us what you want to make.", "lead": "Write a few lines. We reply with questions and a written scope, never a template.", "details": "Your city\nhello@your-domain.example" }, "blocks": { "needs": [ { "label": "A new website" }, { "label": "An online store" }, { "label": "A brand" }, { "label": "Something else" } ] } }
+      ]
+    },
+    {
+      "slug": "work", "file": "work.html", "title": "Work", "description": "Selected projects.",
+      "sections": [
+        { "def": "page-head", "content": { "eyebrow": "Work", "heading": "Selected projects.", "lead": "A few of the sites and systems we have made, and what each one needed." } },
+        { "def": "work-index", "content": { "eyebrow": "All work", "heading": "Filter by what you need.", "filter_all": "All", "view_label": "View case study" }, "blocks": { "items": "@workItems" } }
+      ]
+    },
+    {
+      "slug": "services", "file": "services.html", "title": "Services", "description": "What the studio does.",
+      "sections": [
+        { "def": "page-head", "content": { "eyebrow": "Services", "heading": "What we make, and how it ships.", "lead": "Each service is a short, fixed-scope engagement with a clear end." } },
+        { "def": "capability-list", "content": { "heading": "Capabilities." }, "blocks": { "rows": [
+          { "title": "Strategy and naming", "text": "A short workshop and a written direction for what to build and why.", "tags": "Strategy, Naming" },
+          { "title": "Design systems", "text": "Type, colour and spacing defined once as tokens, then reused everywhere.", "tags": "Tokens, Components" },
+          { "title": "Websites and stores", "text": "Pages assembled from sections, with a catalogue and checkout where needed.", "tags": "Web, Commerce" },
+          { "title": "Motion and 3D", "text": "Quiet motion and lit 3D scenes that add depth without slowing the page.", "tags": "Motion, 3D" }
+        ] } },
+        { "def": "product-list", "content": { "eyebrow": "Products", "heading": "Things we make and sell." }, "blocks": { "products": [
+          { "name": "Starter kits", "text": "Ready-made sites you can install and edit the same day.", "label": "Browse", "href": "work.html" },
+          { "name": "Section packs", "text": "Extra sections for pages you want to extend.", "label": "Browse", "href": "work.html" },
+          { "name": "Care plans", "text": "Hosting, updates and support on a fixed monthly price.", "label": "Ask us", "href": "contact.html" }
+        ] } },
+        { "def": "contact-form", "content": { "eyebrow": "Contact", "heading": "Start a project.", "lead": "Tell us what you are making and when you need it.", "details": "Your city\nhello@your-domain.example" }, "blocks": { "needs": [ { "label": "A new website" }, { "label": "An online store" }, { "label": "A brand" }, { "label": "Something else" } ] } }
+      ]
+    },
+    {
+      "slug": "about", "file": "about.html", "title": "About", "description": "Who we are and how we work.",
+      "sections": [
+        { "def": "page-head", "content": { "eyebrow": "About", "heading": "A small studio with a clear way of working.", "lead": "We keep teams small, scopes fixed and sites easy to change." } },
+        { "def": "statement", "content": { "eyebrow": "Approach", "text": "We start with what the site has to do, design the smallest set of sections that does it, and hand over something your team can run.", "tone": "dark" } },
+        { "def": "value-columns", "content": { "heading": "How we work." }, "blocks": { "cols": [
+          { "title": "Plain scope", "text": "A written scope with a price and a date before any work starts." },
+          { "title": "Few parts", "text": "A small set of sections that combine well, so pages stay consistent." },
+          { "title": "Yours to edit", "text": "Every word, image and link is a field you can change without a developer." }
+        ] } },
+        { "def": "logo-wall", "content": { "eyebrow": "Worked with" }, "blocks": { "logos": [
+          { "label": "Oak and Ember" }, { "label": "Brightwater" }, { "label": "Northgate" }, { "label": "Lumen" }
+        ] } }
+      ]
+    },
+    {
+      "slug": "contact", "file": "contact.html", "title": "Contact", "description": "Start a project.",
+      "sections": [
+        { "def": "page-head", "content": { "eyebrow": "Contact", "heading": "Start a project.", "lead": "" } },
+        { "def": "contact-form", "content": { "eyebrow": "Contact", "heading": "Tell us what you want to make.", "lead": "Write a few lines. We reply with questions and a written scope, never a template.", "details": "Your city\nhello@your-domain.example" }, "blocks": { "needs": [ { "label": "A new website" }, { "label": "An online store" }, { "label": "A brand" }, { "label": "Something else" } ] } }
+      ]
+    },
+    {
+      "slug": "404", "file": "404.html", "title": "Page not found", "description": "",
+      "sections": [ { "def": "not-found", "content": { "heading": "Page not found.", "link_label": "Go home", "link_href": "index.html" } } ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "slug": "oak-and-ember", "client": "Oak and Ember Coffee", "subtitle": "An online shop for a small roaster.", "tone": "a", "scene_shape": "orbs", "scene_seed": "11",
+      "desc": "A two-person roaster needed a shop that could sell a weekly release without a weekly rebuild. We designed the catalogue, the product page and a checkout that fits on one screen.",
+      "services": ["Brand", "Online store", "Photography direction"], "visit_href": "#",
+      "story": [
+        { "heading": "A catalogue that fills itself", "body": "Each release is a product with a few fields. Add one and it appears in the shop, the menu and search with no template to touch." },
+        { "heading": "Checkout in one screen", "body": "Most orders come from a phone between meetings. The cart, shipping choice and payment sit together and show the total from the first tap." }
+      ],
+      "gallery": [ { "scene_shape": "orbs", "scene_seed": "111" }, { "scene_shape": "ring", "scene_seed": "112" }, { "scene_shape": "pills", "scene_seed": "113" } ],
+      "mock": "store", "slides": [ { "caption": "Storefront", "mock": "store" }, { "caption": "Product page", "mock": "site" }, { "caption": "Orders", "mock": "list" } ], "device_mock": "store"
+    },
+    {
+      "slug": "brightwater", "client": "Brightwater Clinic", "subtitle": "A calmer way to find a clinic and book a visit.", "tone": "b", "scene_shape": "ring", "scene_seed": "21",
+      "desc": "A neighbourhood clinic wanted new patients to find hours, services and a booking link within a few seconds. We rebuilt the site around those three jobs and wrote the copy in plain language.",
+      "services": ["Brand", "Website", "Copywriting"], "visit_href": "#",
+      "story": [
+        { "heading": "Say what it does first", "body": "The home page opens with one sentence about the clinic and puts hours, services and booking directly beneath it." },
+        { "heading": "Easy to read, easy to reach", "body": "Large type, strong contrast, big tap targets and full keyboard support make the site comfortable for everyone who visits." }
+      ],
+      "gallery": [ { "scene_shape": "ring", "scene_seed": "211" }, { "scene_shape": "orbs", "scene_seed": "212" }, { "scene_shape": "pills", "scene_seed": "213" } ],
+      "mock": "site", "slides": [ { "caption": "Home", "mock": "site" }, { "caption": "Services", "mock": "list" }, { "caption": "Book a visit", "mock": "form" } ], "device_mock": "site"
+    },
+    {
+      "slug": "northgate", "client": "Northgate Labs", "subtitle": "A product site for a tool engineers actually read.", "tone": "c", "scene_shape": "pills", "scene_seed": "31",
+      "desc": "A small team shipping a developer tool needed documentation, pricing and a changelog that felt like one product. We designed the site and the dashboard around a shared set of components.",
+      "services": ["Product design", "Website", "Design system"], "visit_href": "#",
+      "story": [
+        { "heading": "One set of components", "body": "The marketing site, the docs and the dashboard share type, spacing and components, so a change in one place carries everywhere." },
+        { "heading": "Docs that load instantly", "body": "Pages are static and small. Search is local, so answers appear as you type without a round trip." }
+      ],
+      "gallery": [ { "scene_shape": "pills", "scene_seed": "311" }, { "scene_shape": "orbs", "scene_seed": "312" }, { "scene_shape": "ring", "scene_seed": "313" } ],
+      "mock": "dash", "slides": [ { "caption": "Dashboard", "mock": "dash" }, { "caption": "Workflow canvas", "mock": "canvas" }, { "caption": "Settings", "mock": "list" } ], "device_mock": "dash"
+    },
+    {
+      "slug": "lumen", "client": "Lumen Cooperative", "subtitle": "One identity for twelve small member shops.", "tone": "dark", "scene_shape": "orbs", "scene_seed": "41",
+      "desc": "A cooperative of twelve small shops wanted to look like one place without erasing what makes each shop different. We built a shared identity and a directory that lists every member.",
+      "services": ["Brand", "Directory", "Website"], "visit_href": "#",
+      "story": [
+        { "heading": "A shared frame, many voices", "body": "The identity sets the type, the grid and the mark. Each shop adds its own photograph and one line of its own." },
+        { "heading": "A directory members can edit", "body": "Every member updates hours, photos and offers from the same editor, so the directory stays current without a coordinator." }
+      ],
+      "gallery": [ { "scene_shape": "orbs", "scene_seed": "411" }, { "scene_shape": "pills", "scene_seed": "412" }, { "scene_shape": "ring", "scene_seed": "413" } ],
+      "mock": "list", "slides": [ { "caption": "Directory", "mock": "list" }, { "caption": "Member page", "mock": "site" }, { "caption": "Editor", "mock": "canvas" } ], "device_mock": "site"
+    }
+  ]
+}

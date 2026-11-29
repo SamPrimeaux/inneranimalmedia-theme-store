@@ -1,0 +1,93 @@
+{
+  "name": "@inneranimalmedia/theme-pragmatics",
+  "version": "0.1.0",
+  "description": "A data-driven studio and portfolio theme: one token file, a closed set of editable sections, lit 3D scenes and case studies built from blocks. Ships fictional sample content only.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./node": "./src/node.js",
+    "./site/*": "./site/*",
+    "./definitions": "./definitions.json",
+    "./tokens": "./tokens.json",
+    "./install-project": "./install-project.json"
+  },
+  "files": [
+    "src",
+    "site",
+    "content",
+    "runtime",
+    "scripts",
+    "definitions.json",
+    "tokens.json",
+    "install-project.json",
+    "README.md",
+    "LICENSE",
+    "prebuild.json",
+    "agentsam.package.json"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22 <25"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "FSL-1.1-MIT",
+  "agentsam": {
+    "store": {
+      "name": "Pragmatics",
+      "summary": "A studio and portfolio theme with lit 3D scenes, quiet motion and case studies assembled from blocks. Every colour comes from one token file.",
+      "category": "Portfolio",
+      "tags": [
+        "Portfolio",
+        "Studio",
+        "Case studies",
+        "3D",
+        "Services"
+      ],
+      "pages": [
+        "Home",
+        "Work",
+        "Case study",
+        "Services",
+        "About",
+        "Contact"
+      ],
+      "industries": [
+        "Agency",
+        "Studio",
+        "Consulting"
+      ],
+      "features": [
+        "Case studies",
+        "3D scenes",
+        "Token-driven colour",
+        "Editable sections"
+      ],
+      "colorway": "paper",
+      "sortOrder": 7,
+      "cardImage": "/previews/pragmatics.webp",
+      "release": {
+        "status": "preview"
+      }
+    },
+    "kind": "theme",
+    "slug": "pragmatics",
+    "installable": false,
+    "icon": "theme",
+    "family": "studio-portfolio",
+    "normalization": "package_ready",
+    "canonicalId": "pragmatics",
+    "portable": true,
+    "prebuildRoot": "site"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SamPrimeaux/inneranimalmedia-theme-store.git",
+    "directory": "packages/theme-pragmatics"
+  }
+}

@@ -16,11 +16,11 @@ const account="(SELECT account_id FROM cms_sites WHERE id='theme-store')";
 const headSection=header.section.id;
 const footSection=footer.section.id;
 const sectionKeys={header:headSection,footer:footSection};
-const defs={brand:['monogram','label','logo_url','aria_label','href'],navigation:['menu_name','browse_key'],utilities:['origin_note','show_globe']};
+const defs={brand:['monogram','label','logo_url','aria_label','href'],navigation:['menu_name','browse_key']};
 const title=s=>s.replace(/_/g,' ').replace(/-/g,' ').replace(/\b\w/g,x=>x.toUpperCase());
 function schema(fields){
  return {type:'object',properties:Object.fromEntries(fields.map(k=>[k,{
-    type:k==='show_globe'?'boolean':'string',title:title(k),
+    type:'string',title:title(k),
     ...(k.includes('url')?{format:'uri'}:{})
  }]))};
 }
@@ -42,8 +42,7 @@ for(const block of header.blocks){
 }
 // Retain the current footer navigation items while allowing blocks to drive rendering.
 for(const [key,label,href,order] of [
- ['resources-app-embeds','App embeds','https://apps.inneranimalmedia.com/collections/embeds',30],
- ['resources-how-it-works','How it works','/#how-it-works',40]
+ ['resources-app-embeds','App embeds','https://apps.inneranimalmedia.com/collections/embeds',30]
 ]){
  const id='cmsb_theme_store_footer_'+key.replaceAll('-','_');
  sql.push("INSERT OR IGNORE INTO cms_section_blocks(id,account_id,section_id,parent_block_id,block_key,block_type,definition_id,sort_order,content_json,settings_json) VALUES ("+

@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Check, ChevronDown, ExternalLink, Globe, Menu, Search, X } from 'lucide-react';
+import { Check, ChevronDown, ExternalLink, Menu, Search, X } from 'lucide-react';
 import type { ThemeRecord } from './catalog';
 import { availableFilters, filterThemes } from './filter-themes.mjs';
 import { CatalogFilters, type FilterName, type FilterSelection } from './CatalogFilters';
@@ -69,7 +69,6 @@ function App({ themes, site, footer, header }: { themes: ThemeRecord[]; site: Si
   React.useEffect(()=>{document.title=selected?selected.name+' — InnerAnimalMedia Themes':'Themes — InnerAnimalMedia'},[selected]);
   const isGallery = view.kind==='gallery';
   const headerBrand = header.blocks.find(b=>b.type==='brand')?.settings || {};
-  const headerUtility = header.blocks.find(b=>b.type==='utilities')?.settings || {};
   const headerSettings = header.section.settings;
   return <div className="app">
     <header className="site-header" style={{background:headerSettings.background,color:headerSettings.foreground,position:headerSettings.sticky?'sticky':'relative','--hdr-bg':headerSettings.background,'--hdr-fg':headerSettings.foreground} as React.CSSProperties}>
@@ -93,17 +92,11 @@ function App({ themes, site, footer, header }: { themes: ThemeRecord[]; site: Si
             : <a key={item.key} href={item.href} target={item.type==='external'?'_blank':undefined} rel={item.type==='external'?'noreferrer':undefined}
                 onClick={e=>{
                   if(item.href==='/themes/'||item.href==='/'){e.preventDefault();navigate({kind:'gallery'});}
-                  if(item.href==='/#how-it-works'||item.href==='#how-it-works'||item.href==='/how-it-works/'){
-                    e.preventDefault();
-                    if(!isGallery)navigate({kind:'gallery'});
-                    setTimeout(()=>document.getElementById('how-it-works')?.scrollIntoView({behavior:'smooth'}),25);
-                  }
                   setMobileMenu(false);
                 }}>{item.label}{item.type==='external'&&<ExternalLink size={13}/>}</a>
           )}
         </nav>
         <div className="header-actions">
-          <span className="origin-note">{headerUtility.show_globe!==false&&<Globe size={14}/>} {String(headerUtility.origin_note||'')}</span>
           <AccountMenu />
           <button aria-label="Toggle menu" className="mobile-nav-button" onClick={()=>setMobileMenu(v=>!v)}>{mobileMenu?<X size={21}/>:<Menu size={21}/>}</button>
         </div>

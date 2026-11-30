@@ -7,10 +7,8 @@
   },
   "nav": {
     "discover": "Discover",
-    "howItWorks": "How it works",
     "sitesLabel": "AgentSam Sites",
-    "sitesHref": "https://agentsam.inneranimalmedia.com/sites",
-    "originNote": "Built for your CMS"
+    "sitesHref": "https://agentsam.inneranimalmedia.com/sites"
   },
   "hero": {
     "eyebrow": "InnerAnimalMedia / design systems",
@@ -39,7 +37,7 @@
   "howItWorks": {
     "eyebrow": "Designed to get out of your way",
     "title": "Choose. Add. Make it yours.",
-    "body": "Preview a theme, add it to your drafts, and make it your own. Publish when you\u2019re ready.",
+    "body": "Preview a theme, add it to your drafts, and make it your own. Publish when you’re ready.",
     "steps": [
       {
         "title": "Explore",
@@ -47,7 +45,7 @@
       },
       {
         "title": "Add to drafts",
-        "body": "Add an editable copy to your site\u2019s drafts."
+        "body": "Add an editable copy to your site’s drafts."
       },
       {
         "title": "Customize",

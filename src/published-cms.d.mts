@@ -6,3 +6,5 @@ export type PublishedCmsDB = {
 };
 export function publishedStoreSettings(db: PublishedCmsDB | undefined): Promise<Record<string, unknown> | null>;
 export function publishedStoreGlobal(db: PublishedCmsDB | undefined, globalKey: 'header' | 'footer'): Promise<Record<string, unknown> | null>;
+
+export function publishedStoreMenu(db: PublishedCmsDB | undefined, handle: string): Promise<Record<string, unknown>[] | null>;

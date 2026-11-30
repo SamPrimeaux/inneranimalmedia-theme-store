@@ -7,7 +7,9 @@ const readJson=(name)=>JSON.parse(readFileSync(new URL('../src/'+name,import.met
 test('legacy Theme Store app embeds paths point to the standalone App Store collection',()=>{
   assert.equal(marketplaceRedirect('/app-embeds'),EMBEDS_COLLECTION_URL);
   assert.equal(marketplaceRedirect('/app-embeds/'),EMBEDS_COLLECTION_URL);
-  for(const path of ['/', '/themes/', '/themes/cypress/', '/apps/', '/app-embeds/example','/admin/store'])
+  assert.equal(marketplaceRedirect('/themes'),'/');
+  assert.equal(marketplaceRedirect('/themes/'),'/');
+  for(const path of ['/', '/themes/cypress/', '/apps/', '/app-embeds/example','/admin/store'])
     assert.equal(marketplaceRedirect(path),null);
 });
 test('editable global header and footer defaults share the external marketplace destination',()=>{
@@ -23,6 +25,12 @@ test('Cloudflare Worker handles the old route before its SPA asset fallback',()=
   const cfg=readJson('../wrangler.jsonc');
   assert.ok(cfg.assets.run_worker_first.includes('/app-embeds'));
   assert.ok(cfg.assets.run_worker_first.includes('/app-embeds/*'));
+  assert.ok(cfg.assets.run_worker_first.includes('/themes'));
+  assert.ok(cfg.assets.run_worker_first.includes('/themes/*'));
+  assert.ok(!cfg.assets.run_worker_first.includes('/themes/'));
+  const worker=readFileSync(new URL('../src/worker.ts',import.meta.url),'utf8');
+  assert.match(worker,/url\.pathname === '\/themes' \|\| url\.pathname === '\/themes\/'/);
+  assert.match(worker,/status:308/);
 });
 
 test('retired Theme Store studio is not an embedded CMS entry point',()=>{

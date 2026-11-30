@@ -19,6 +19,7 @@ export function CatalogFilters({ facets, selection, onToggle, onClear, labels }:
   labels?: Partial<Record<FilterName,string>>;
 }) {
   const choices: FilterSelection = {prices:['Free','Paid'], ...facets};
+  const visibleGroups = groups.filter(group => group.key === 'prices' || choices[group.key].length > 0);
   const count = Object.values(selection).reduce((sum,values)=>sum+values.length,0);
   const [expanded,setExpanded] = useState(false);
   return <aside className="catalog-sidebar" aria-label="Theme filters">
@@ -26,14 +27,13 @@ export function CatalogFilters({ facets, selection, onToggle, onClear, labels }:
       <button type="button" className="filter-drawer-heading" aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)}><SlidersHorizontal size={16}/> Filters {count ? '('+count+')' : ''} <ChevronDown size={16}/></button>
       <div className={'filter-groups '+(expanded?'expanded':'')}>
         {count>0&&<button type="button" className="clear-all-filters" onClick={onClear}>Clear all filters</button>}
-        {groups.map(group=><details className="filter-group" key={group.key} open>
+        {visibleGroups.map(group=><details className="filter-group" key={group.key} open>
           <summary>{labels?.[group.key] || group.label}<ChevronDown size={15}/></summary>
           <div className="filter-options">
             {choices[group.key].map(option=><label className="filter-option" key={option}>
               <input type="checkbox" checked={selection[group.key].includes(option)} onChange={()=>onToggle(group.key,option)}/>
               <span>{option}</span>
             </label>)}
-            {!choices[group.key].length&&<span className="filter-unavailable">No matching theme attributes</span>}
           </div>
         </details>)}
       </div>

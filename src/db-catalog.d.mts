@@ -1,3 +1,5 @@
-import type { ThemeRecord } from './catalog';
-type Source = Omit<ThemeRecord,'previewUrl'>;
-export function loadThemeCatalog(db: D1Database | undefined, descriptors?: Source[]): Promise<{themes:Source[];releases:{slug:string;version:string;sha256:string}[]}>;
+import type { ThemeCatalogSource, ThemeReleaseSummary } from './catalog';
+export function loadThemeCatalog(db: D1Database | undefined): Promise<{
+  themes: ThemeCatalogSource[];
+  releases: ThemeReleaseSummary[];
+}>;

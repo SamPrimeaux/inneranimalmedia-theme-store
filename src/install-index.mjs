@@ -14,9 +14,14 @@ export function verifiedInstallEntries(raw, themes) {
        !Number.isSafeInteger(p.manifest_page_count)||p.manifest_page_count<0||
        p.project_key!=='install-projects/'+p.slug+'/'+p.version+'/'+p.project_sha256+'.json')return false;
     const theme=themes.find(t=>t.slug===p.slug);
-    return theme?.version===p.version&&theme?.release?.status==='published'&&
-      theme.release.sha256===p.sha256&&
-      theme.release.storageKey==='releases/'+p.slug+'/'+p.version+'/'+p.sha256+'.zip';
+    const release=theme?.release;
+    return theme?.version===p.version&&release?.status==='published'&&
+      release.sha256===p.sha256&&
+      release.storageKey==='releases/'+p.slug+'/'+p.version+'/'+p.sha256+'.zip'&&
+      release.projectSha256===p.project_sha256&&
+      release.projectKey===p.project_key&&
+      release.editablePageCount===p.page_count&&
+      release.manifestPageCount===p.manifest_page_count;
   }).map(p=>({
     slug:p.slug,version:p.version,sha256:p.sha256,project_sha256:p.project_sha256,
     project_key:p.project_key,page_count:p.page_count,manifest_page_count:p.manifest_page_count,

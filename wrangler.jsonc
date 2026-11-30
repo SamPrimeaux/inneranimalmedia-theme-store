@@ -16,6 +16,7 @@
       "/studio/*",
       "/app-embeds",
       "/app-embeds/*",
+      "/themes",
       "/theme-packages/*",
       "/themes/*",
       "/site-media/*",

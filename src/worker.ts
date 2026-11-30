@@ -266,6 +266,9 @@ export default {
     // R2 files: theme-packages/<slug>/<version>/preview/<relative-file>.
     const aliasPath = resolveDemoAlias(url.pathname, themes);
     if (url.pathname.startsWith('/themes/') && url.pathname.includes('/presets/') && !aliasPath) return missing('preview_not_found');
+    // Packages are compiled with their release path as the router base, so a client-side
+    // router only matches at the canonical URL. The stable alias resolves there, not in place.
+    if (aliasPath && (method === 'GET' || method === 'HEAD')) return Response.redirect(url.origin + aliasPath + url.search, 302);
     const demo = /^\/theme-packages\/([a-z0-9-]+)\/([0-9]+\.[0-9]+\.[0-9]+(?:-[a-zA-Z0-9.-]+)?)\/preview\/?(.*)$/.exec(aliasPath ?? url.pathname);
     if (demo) {
       if (method !== 'GET' && method !== 'HEAD') return missing('method_not_allowed', 405);

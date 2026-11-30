@@ -2,6 +2,7 @@
 export const EMBEDS_COLLECTION_URL = 'https://apps.inneranimalmedia.com/collections/embeds';
 export function marketplaceRedirect(pathname) {
   if (pathname === '/app-embeds' || pathname === '/app-embeds/') return EMBEDS_COLLECTION_URL;
+  if (pathname === '/themes' || pathname === '/themes/') return '/';
   return null;
 }
 

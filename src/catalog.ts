@@ -1,37 +1,58 @@
-import generated from './catalog.generated.json';
-
-/**
- * The catalog is GENERATED from `packages/*\/package.json#agentsam.store` by
- * `scripts/build-catalog.mjs`. Do not add themes here; add a package.
- * This build inventory supplies package-specific technical descriptors only. Public commerce membership and release approval come from D1.
- */
-export type ThemeCategory = 'Commerce' | 'Nonprofit' | 'Editorial' | 'Services' | 'Portfolio' | 'Uncategorized';
 export type ReleaseState = 'preview' | 'published';
-export type ThemeRecord = {
-  slug: string; sku: string; name: string; summary: string;
-  category: ThemeCategory; tags: string[]; pages: string[]; industries: string[]; features: string[]; catalogSizes: string[];
-  colorway: 'wine' | 'violet' | 'paper'; version: string;
-  publisher: string; priceUsd: number | null; downloadReady?: boolean; installUrl?: string | null;
-  /** Resolved at request time by the Worker: live R2 preview if published, else null. */
+
+export type ThemeRelease = {
+  status: ReleaseState;
+  sha256: string | null;
+  storageKey: string | null;
   previewUrl: string | null;
-  previewAlias?: string;
-  cardImage: string;
-  sortOrder: number;
-  previewBuild: 'package' | 'external';
-  minCmsSchema: '2';
-  editorial?: {eyebrow: string; headline: string; body: string; notes: string[]};
-  iconUrl?: string | null;
-  galleryUrls?: {url:string;alt:string}[];
-  release: {status: ReleaseState; sha256: string | null; storageKey: string | null};
+  projectKey: string | null;
+  projectSha256: string | null;
+  editablePageCount: number | null;
+  manifestPageCount: number | null;
 };
 
-type SourceRecord = Omit<ThemeRecord, 'previewUrl'>;
-export const packageDescriptors: SourceRecord[] = (generated as { themes: SourceRecord[] }).themes;
+/** Product and merchandising fields are read from the Theme Store's D1 records. */
+export type ThemeCatalogSource = {
+  slug: string;
+  sku: string;
+  name: string;
+  summary: string;
+  category: string;
+  tags: string[];
+  pages: string[];
+  industries: string[];
+  features: string[];
+  catalogSizes: string[];
+  colorway: 'wine' | 'violet' | 'paper';
+  version: string;
+  publisher: string;
+  priceUsd: number;
+  catalogVisibility: string;
+  cardImage: string;
+  sortOrder: number;
+  previewBuild: string;
+  minCmsSchema: string;
+  editorial?: { eyebrow: string; headline: string; body: string; notes: string[] };
+  iconUrl?: string | null;
+  galleryUrls?: { url: string; alt: string }[];
+  release: ThemeRelease;
+};
 
-export function publicTheme(theme: SourceRecord, previewUrl: string | null): ThemeRecord {
+export type ThemeReleaseSummary = { slug: string; version: string; sha256: string };
+
+export type ThemeRecord = ThemeCatalogSource & {
+  /** Resolved per request only after the matching preview entry exists in R2. */
+  previewUrl: string | null;
+  downloadReady?: boolean;
+  installUrl?: string | null;
+};
+
+export function publicTheme(theme: ThemeCatalogSource, previewUrl: string | null): ThemeRecord {
   return {
     ...theme,
     previewUrl,
-    downloadReady: theme.release.status === 'published' && !!theme.release.storageKey && !!theme.release.sha256,
-  } as ThemeRecord & { downloadReady: boolean };
+    downloadReady: theme.release.status === 'published' &&
+      !!theme.release.storageKey && !!theme.release.sha256 &&
+      !!theme.release.projectKey && !!theme.release.projectSha256,
+  };
 }

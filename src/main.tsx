@@ -170,7 +170,7 @@ function App({ themes, site, footer, header }: { themes: ThemeRecord[]; site: Si
 
   </div>;
 }
-/** Catalog (`/api/catalog`, generated from packages) and site copy/tokens (`/api/site`, published from the CMS). */
+/** Product catalog comes from D1; preview/install bytes come from R2; site copy and tokens come from the CMS. */
 function Root() {
   const [data, setData] = useState<{ themes: ThemeRecord[]; site: SiteDocument; footer: FooterData; header: HeaderData } | null>(null);
   const [error, setError] = useState(false);

@@ -1,4 +1,4 @@
-import { publicTheme, packageDescriptors } from './catalog';
+import { publicTheme, type ThemeCatalogSource } from './catalog';
 import { loadThemeCatalog } from './db-catalog.mjs';
 import siteDefaults from './site.default.json';
 import { normalizePreviewHtml, normalizePreviewManifest } from './preview-html.mjs';
@@ -30,23 +30,25 @@ function missing(message: string, status = 404): Response {
 }
 const strictSlug = /^[a-z0-9-]+$/;
 
-// A theme is previewable only when its versioned preview is actually in R2.
-async function resolvePreview(env: Env, origin: string, theme: { slug: string; version: string }): Promise<string | null> {
-  if (!theme.version) return null;
-  // IAPJ's public preview is bundled from the canonical Theme Store package.
-  // Customer CMS installation remains separately gated by the R2 install index.
-  if ('previewAlias' in theme && typeof theme.previewAlias === 'string')
-    return origin + '/theme-packages/' + theme.slug + '/' + theme.version + '/preview/';
+// A theme is previewable only when its D1-approved release has a real R2 entry.
+async function resolvePreview(env: Env, origin: string, theme: ThemeCatalogSource): Promise<string | null> {
+  if (!theme.version || theme.release.status !== 'published') return null;
   const root = 'theme-packages/' + theme.slug + '/' + theme.version + '/preview/';
+  if (theme.release.previewUrl) {
+    try {
+      const configured = new URL(theme.release.previewUrl, origin);
+      if (configured.origin !== origin || configured.pathname !== '/' + root) return null;
+    } catch { return null; }
+  }
   try {
     if (await env.THEME_PACKAGES.head(root + 'index.html')) return publicDemoUrl(origin, theme.slug);
-  } catch { /* storage hiccup: treat as not previewable */ }
+  } catch { /* Storage hiccup: fail closed and do not advertise a dead preview. */ }
   return null;
 }
 const strictVersion = /^[0-9]+\.[0-9]+\.[0-9]+(?:-[a-zA-Z0-9.-]+)?$/;
 const digest = /^[0-9a-f]{64}$/;
 
-async function loadInstallIndex(env: Env, themes: typeof packageDescriptors) {
+async function loadInstallIndex(env: Env, themes: ThemeCatalogSource[]) {
   // Preserve all previously published themes from the shared legacy index.
   // Immutable, package-versioned release descriptors complement it, so a
   // newly published theme is installable without mutating an old R2 object.
@@ -70,7 +72,7 @@ async function loadInstallIndex(env: Env, themes: typeof packageDescriptors) {
   }));
   return [...existing,...discovered.flat()];
 }
-function publicInstallableTheme(theme: (typeof packageDescriptors)[number], previewUrl: string | null, installed: Awaited<ReturnType<typeof loadInstallIndex>>) {
+function publicInstallableTheme(theme: ThemeCatalogSource, previewUrl: string | null, installed: Awaited<ReturnType<typeof loadInstallIndex>>) {
   const product = publicTheme(theme, previewUrl);
   product.downloadReady = hasEditableInstallProject(theme, installed);
   return product;
@@ -108,6 +110,13 @@ export default {
     if (url.pathname === '/studio' || url.pathname.startsWith('/studio/')) return missing('route_not_found');
     const destination = marketplaceRedirect(url.pathname);
     if (destination && (method === 'GET' || method === 'HEAD')) {
+      if (url.pathname === '/themes' || url.pathname === '/themes/') {
+        const canonical = new URL('/', url.origin);
+        canonical.search = url.search;
+        return new Response(null, { status:308, headers:{
+          location:canonical.href, 'cache-control':'public, max-age=86400',
+        }});
+      }
       return new Response(null, { status:302, headers:{ location:destination, 'cache-control':'no-store' } });
     }
     if (url.pathname === '/api/account/me') {
@@ -211,43 +220,25 @@ export default {
       (url.pathname.startsWith('/themes/') && url.pathname.includes('/presets/'));
     let catalog: Awaited<ReturnType<typeof loadThemeCatalog>> = {themes:[],releases:[]};
     if (needsCatalog) {
-      try { catalog = await loadThemeCatalog(env.DB, packageDescriptors); }
+      try { catalog = await loadThemeCatalog(env.DB); }
       catch { return missing('theme_catalog_unavailable',503); }
     }
     const themes = catalog.themes;
     const findTheme = (slug:string) => themes.find(theme=>theme.slug===slug);
+    const publicThemes = themes.filter(theme => theme.catalogVisibility === 'public');
     if (url.pathname === '/api/catalog') {
       if (method !== 'GET') return missing('method_not_allowed', 405);
-      const installed = await loadInstallIndex(env, themes);
-      const products = await Promise.all(themes.map(async theme => {
+      const installed = await loadInstallIndex(env, publicThemes);
+      const products = await Promise.all(publicThemes.map(async theme => {
         const product = publicInstallableTheme(theme, await resolvePreview(env, url.origin, theme), installed);
         product.installUrl = product.downloadReady ? themeInstallerUrl(theme.sku, theme.version) : null;
         return product;
       }));
-      // Public CMS presentation is intentionally separate from signed theme releases.
-      // Images, product copy and galleries may be changed without regenerating an
-      // installable package; release/installation data remains package-owned.
-      try {
-        const obj=await env.THEME_PACKAGES.get('sites/theme-store/collections/themes/current.json');
-        if(obj && obj.size<256_000){
-          const catalog:any=await obj.json();
-          if(catalog?.schema==='iam.cms.public-collection.v1'&&catalog.site_id==='theme-store'&&Array.isArray(catalog.items)){
-            const approved=new Map<string,any>(catalog.items.filter((x:any)=>typeof x.slug==='string').map((x:any)=>[x.slug,x]));
-            const safe=(url:any)=>typeof url==='string'&&url.startsWith('https://themes.inneranimalmedia.com/site-media/')?url:null;
-            for(const product of products){
-              const item=approved.get(product.slug);
-              if(!item)continue;
-              product.iconUrl=safe(item.icon_url);
-              product.galleryUrls=Array.isArray(item.gallery)?item.gallery.slice(0,12).filter((x:any)=>safe(x.url)).map((x:any)=>({url:safe(x.url),alt:typeof x.alt==='string'?x.alt.slice(0,250):product.name})):[];
-            }
-          }
-        }
-      } catch { /* Installed theme metadata still comes from its verified package. */ }
       return response({ ok: true, schema: 'iam.theme-catalog.v1', products }, 200, 'no-store');
     }
     if (url.pathname === '/api/install-index') {
       if (method !== 'GET') return missing('method_not_allowed', 405);
-      const packages = await loadInstallIndex(env, themes);
+      const packages = await loadInstallIndex(env, publicThemes);
       return response({ ok:true, schema:'agentsam.website-theme-install-index.v1', packages: packages ?? [] }, 200, 'no-store');
     }
     // Editable source projects are public immutable *starter* packages. Private

@@ -27,11 +27,23 @@ test('published Add eligibility is never held in a stale browser catalog cache',
   assert.match(app,/document\.addEventListener\('visibilitychange', onVisibilityChange\)/);
 });
 
-test('IAPJ has one canonical Add page, with immutable iframe preview and no recursive redirect',()=>{
+test('IAPJ preview URL is resolved from the exact published R2 release, not a package alias',()=>{
   const worker=readFileSync(new URL('../src/worker.ts',import.meta.url),'utf8');
-  assert.match(worker,/url\.pathname === '\/iapj' \|\| url\.pathname === '\/iapj\/'/);
-  assert.match(worker,/new URL\('\/themes\/iapj\/', url\.origin\)/);
-  assert.match(worker,/return origin \+ '\/theme-packages\/' \+ theme\.slug \+ '\/' \+ theme\.version \+ '\/preview\/'/);
+  assert.match(worker,/theme\.release\.status !== 'published'/);
+  assert.match(worker,/env\.THEME_PACKAGES\.head\(root \+ 'index\.html'\)/);
+  assert.match(worker,/return publicDemoUrl\(origin, theme\.slug\)/);
+  assert.doesNotMatch(worker,/previewAlias/);
+});
+
+test('catalog reads product, collection presentation, cover assets and approved release data from D1',()=>{
+  const worker=readFileSync(new URL('../src/worker.ts',import.meta.url),'utf8');
+  const loader=readFileSync(new URL('../src/db-catalog.mjs',import.meta.url),'utf8');
+  assert.match(worker,/loadThemeCatalog\(env\.DB\)/);
+  assert.doesNotMatch(worker,/packageDescriptors|collections\/themes\/current\.json/);
+  assert.match(loader,/FROM products p/);
+  assert.match(loader,/cms_collection_items/);
+  assert.match(loader,/cms_assets/);
+  assert.match(loader,/agentsam_product_releases/);
 });
 
 test('old IASF direct-demo URLs still resolve to the same versioned R2 preview',()=>{

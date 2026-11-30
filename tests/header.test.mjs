@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {defaultHeader,normalizeHeader,headerFromCmsRows} from '../src/header.mjs';
 test('header is a site global, not an installable package',()=>{
  assert.equal(defaultHeader.section.type,'global-header');
- assert.equal(defaultHeader.blocks.length,3);
+ assert.equal(defaultHeader.blocks.length,2);
  assert.equal(defaultHeader.navigation.menu_name,'main');
  assert.ok(defaultHeader.navigation.items.some(x=>x.type==='browse'));
 });

@@ -9,7 +9,7 @@ import { normalizeFooter, defaultFooter } from './footer.mjs';
 import { normalizeHeader, defaultHeader } from './header.mjs';
 import { verifiedInstallEntries, hasEditableInstallProject, releaseDescriptorKey } from './install-index.mjs';
 import { marketplaceRedirect, themeInstallerUrl } from './marketplace-redirect.mjs';
-import { publishedStoreSettings, publishedStoreGlobal } from './published-cms.mjs';
+import { publishedStoreSettings, publishedStoreGlobal, publishedStoreMenu } from './published-cms.mjs';
 import { serveUiThemePackage } from './ui-theme-packages.mjs';
 import { serveFontAssets } from './font-assets.mjs';
 
@@ -181,6 +181,12 @@ export default {
         const snapshot = await env.THEME_PACKAGES.get(current) || (legacy ? await env.THEME_PACKAGES.get(legacy) : null);
         if (snapshot && snapshot.size <= 128_000) value = header ? normalizeHeader(await snapshot.json()) : normalizeFooter(await snapshot.json());
       } catch { /* Retain bundled fallback if R2 is temporarily unavailable. */ }
+      if (header) {
+        try {
+          const items = await publishedStoreMenu(env.DB, 'main');
+          if (items) value = normalizeHeader({ ...(value as object), navigation: { menu_name: 'main', items } });
+        } catch (error) { console.error('Theme Store main menu unavailable', error instanceof Error ? error.message : 'unknown'); }
+      }
       return Response.json(header ? { ok:true, header:value } : { ok:true, footer:value }, {
         headers:{ 'cache-control':'public, max-age=60', 'x-content-type-options':'nosniff' }
       });

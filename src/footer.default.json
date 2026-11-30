@@ -266,16 +266,6 @@
         "label": "App embeds",
         "href": "https://apps.inneranimalmedia.com/collections/embeds"
       }
-    },
-    {
-      "key": "resources-how-it-works",
-      "type": "link",
-      "parent": "resources",
-      "order": 40,
-      "settings": {
-        "label": "How it works",
-        "href": "/#how-it-works"
-      }
     }
   ]
 }

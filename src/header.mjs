@@ -16,8 +16,7 @@ export function normalizeHeader(input){
   };
   const defs={
     brand:['monogram','label','logo_url','aria_label','href'],
-    navigation:['menu_name','browse_key'],
-    utilities:['origin_note','show_globe']
+    navigation:['menu_name','browse_key']
   };
   const source=Array.isArray(input.blocks)?input.blocks:defaults.blocks;
   const blocks=[];const seen=new Set();
@@ -28,8 +27,7 @@ export function normalizeHeader(input){
     for(const key of defs[x.type]){
       const fallback=defaults.blocks.find(b=>b.type===x.type)?.settings[key]??'';
       const v=x.settings?.[key];
-      if(key==='show_globe') fields[key]=typeof v==='boolean'?v:fallback;
-      else if(key==='href')fields[key]=typeof v==='string'&&(v===''||SAFE.test(v))?v:fallback;
+      if(key==='href')fields[key]=typeof v==='string'&&(v===''||SAFE.test(v))?v:fallback;
       else if(key==='logo_url') fields[key]=typeof v==='string'&&(v===''||IMG.test(v))?v:fallback;
       else if(key==='menu_name'||key==='browse_key')fields[key]=typeof v==='string'&&STR.test(v)?v:fallback;
       else fields[key]=value(v,fallback,250);

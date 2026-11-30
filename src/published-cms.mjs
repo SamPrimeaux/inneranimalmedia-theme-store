@@ -41,3 +41,16 @@ export async function publishedStoreGlobal(db, globalKey) {
   if (content.schema !== 'iam.cms.global-' + globalKey + '.v1') throw Error('cms_published_global_schema_mismatch');
   return content;
 }
+
+// Menu items are owned by cms_navigation_menus; the header global only decides how they are drawn.
+export async function publishedStoreMenu(db, handle) {
+  if (!db) return null;
+  if (!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(handle)) throw Error('cms_menu_handle_invalid');
+  const row = await db.prepare(
+    `SELECT m.items_json FROM cms_navigation_menus m JOIN cms_sites s ON s.id=m.site_id AND s.account_id=m.account_id
+     WHERE m.site_id=? AND s.primary_domain=? AND s.status='active' AND m.handle=? AND m.status='active' LIMIT 1`
+  ).bind(SITE, DOMAIN, handle).first();
+  if (!row) return null;
+  const items = JSON.parse(row.items_json);
+  return Array.isArray(items) && items.length ? items : null;
+}

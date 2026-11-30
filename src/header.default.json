@@ -31,15 +31,6 @@
         "menu_name": "main",
         "browse_key": "browse-themes"
       }
-    },
-    {
-      "key": "utilities",
-      "type": "utilities",
-      "order": 30,
-      "settings": {
-        "origin_note": "Built for your CMS",
-        "show_globe": true
-      }
     }
   ],
   "navigation": {
@@ -56,12 +47,6 @@
         "label": "App embeds",
         "href": "https://apps.inneranimalmedia.com/collections/embeds",
         "type": "external"
-      },
-      {
-        "key": "how-it-works",
-        "label": "How it works",
-        "href": "/#how-it-works",
-        "type": "link"
       }
     ]
   }

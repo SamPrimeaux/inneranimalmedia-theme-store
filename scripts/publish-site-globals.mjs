@@ -61,7 +61,7 @@ try {
   const {s,blocks,g}=group(key);
   let content;
   if(key==='header'){
-   const menu=query("SELECT menu_name,is_active,menu_items FROM cms_navigation_menus WHERE site_id='theme-store' AND menu_name='main' LIMIT 1")[0];
+   const menu=query("SELECT handle AS menu_name,CASE status WHEN 'active' THEN 1 ELSE 0 END AS is_active,items_json AS menu_items FROM cms_navigation_menus WHERE site_id='theme-store' AND handle='main' LIMIT 1")[0];
    if(!menu)throw new Error('main menu missing');
    content=headerFromCmsRows(s,blocks,menu);
   }else{
@@ -99,11 +99,8 @@ try {
     const groups=content.blocks.filter(b=>b.parent===null&&b.type==='group').sort((a,b)=>a.order-b.order).map(group=>({
       key:group.key,label:group.settings.heading,items:content.blocks.filter(b=>b.parent===group.key&&b.type==='link').sort((a,b)=>a.order-b.order).map(b=>({key:b.key,label:b.settings.label,href:b.settings.href,sort_order:b.order}))
     }));
-    modify("UPDATE cms_navigation_menus SET menu_type='site_footer',menu_items="+j({schema:'iam.cms.footer-menu.v1',groups})+
-      ',r2_bucket='+q(bucket)+',r2_key='+q(versionKey)+",updated_at=datetime('now') WHERE site_id='theme-store' AND menu_name='footer'");
-  }else{
-    modify('UPDATE cms_navigation_menus SET r2_bucket='+q(bucket)+',r2_key='+q(versionKey)+
-      ",updated_at=datetime('now') WHERE site_id='theme-store' AND menu_name='main'");
+    modify("UPDATE cms_navigation_menus SET items_json="+j(groups)+
+      ",metadata_json=json_object('schema','iam.cms.footer-menu.v1'),updated_at=datetime('now') WHERE site_id='theme-store' AND handle='footer'");
   }
   const row=query("SELECT status,content_version,content_object_key,content_hash FROM cms_globals WHERE site_id='theme-store' AND global_key="+q(key))[0];
   if(row?.content_hash!==hash||row?.content_object_key!==versionKey||row.status!=='published')throw new Error('CMS global publication mismatch: '+key);

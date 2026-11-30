@@ -526,7 +526,7 @@ INSERT OR IGNORE INTO cms_collections (
 -- 6. CMS NAVIGATION MENUS
 -- ----------------------------------------------------------------------------
 INSERT OR IGNORE INTO cms_navigation_menus (
-  id, account_id, site_id, menu_key, title, items_json, status, created_at, updated_at
+  id, account_id, site_id, handle, title, items_json, status, created_at, updated_at
 ) VALUES
   ('menu-journal-header', :account_id, (SELECT id FROM cms_sites WHERE slug=:site_slug),
    'header-main', 'Header Main Navigation',

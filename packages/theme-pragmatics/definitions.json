@@ -1,0 +1,1345 @@
+{
+ "schema": "agentsam.pragmatics.definitions.v1",
+ "theme": "pragmatics",
+ "version": "0.1.0",
+ "definitions": [
+  {
+   "definition_key": "pragmatics:site-header",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Site header",
+   "zone": "HEADER",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "brand": {
+      "title": "Brand name",
+      "type": "string",
+      "default": "Pragmatics"
+     },
+     "brand_href": {
+      "title": "Brand link",
+      "type": "string",
+      "format": "link",
+      "default": "index.html"
+     },
+     "menu_label": {
+      "title": "Menu button label",
+      "type": "string",
+      "default": "Menu"
+     },
+     "close_label": {
+      "title": "Close button label",
+      "type": "string",
+      "default": "Close"
+     }
+    }
+   },
+   "allowed_blocks_json": [
+    "links"
+   ],
+   "max_blocks": 8,
+   "block_schemas": {
+    "links": {
+     "label": "Navigation link",
+     "max": 8,
+     "fields": [
+      {
+       "key": "label",
+       "label": "Label",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      },
+      {
+       "key": "href",
+       "label": "Destination",
+       "type": "link",
+       "group": "Actions",
+       "default": "#"
+      }
+     ]
+    }
+   },
+   "template_html": "<header class=\"site-header\" id=\"hdr\" {{@section}}><div class=\"container hbar\"><a href=\"{{brand_href}}\" class=\"brand\" data-f=\"brand_href\"><span class=\"mark\"></span><span data-f=\"brand\">{{brand}}</span></a><nav class=\"main\" aria-label=\"Primary\">{{#each links}}<a class=\"link-line\" href=\"{{href}}\" data-nav=\"{{href}}\" data-f=\"href\" {{@block}}><span data-f=\"label\">{{label}}</span></a>{{/each}}</nav><button class=\"menu-btn\" id=\"menuBtn\" type=\"button\" aria-expanded=\"false\" aria-controls=\"overlay\" data-open=\"{{menu_label}}\" data-close=\"{{close_label}}\" data-f=\"menu_label\">{{menu_label}}</button></div></header><div class=\"overlay\" id=\"overlay\" aria-hidden=\"true\">{{#each links}}<a href=\"{{href}}\">{{label}}</a>{{/each}}</div>"
+  },
+  {
+   "definition_key": "pragmatics:site-footer",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Site footer",
+   "zone": "FOOTER",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "cta_text": {
+      "title": "Closing statement",
+      "type": "string",
+      "default": "Let us build the next one."
+     },
+     "cta_label": {
+      "title": "Closing link label",
+      "type": "string",
+      "default": "Start a project"
+     },
+     "cta_href": {
+      "title": "Closing link",
+      "type": "string",
+      "format": "link",
+      "default": "contact.html"
+     },
+     "explore_heading": {
+      "title": "First column heading",
+      "type": "string",
+      "default": "Explore"
+     },
+     "elsewhere_heading": {
+      "title": "Second column heading",
+      "type": "string",
+      "default": "Elsewhere"
+     },
+     "legal": {
+      "title": "Legal line",
+      "type": "string",
+      "default": "Your studio, your city"
+     },
+     "copyright": {
+      "title": "Copyright label",
+      "type": "string",
+      "default": "Copyright"
+     }
+    }
+   },
+   "allowed_blocks_json": [
+    "explore",
+    "elsewhere"
+   ],
+   "max_blocks": 8,
+   "block_schemas": {
+    "explore": {
+     "label": "First column link",
+     "max": 8,
+     "fields": [
+      {
+       "key": "label",
+       "label": "Label",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      },
+      {
+       "key": "href",
+       "label": "Destination",
+       "type": "link",
+       "group": "Actions",
+       "default": "#"
+      }
+     ]
+    },
+    "elsewhere": {
+     "label": "Second column link",
+     "max": 8,
+     "fields": [
+      {
+       "key": "label",
+       "label": "Label",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      },
+      {
+       "key": "href",
+       "label": "Destination",
+       "type": "link",
+       "group": "Actions",
+       "default": "#"
+      }
+     ]
+    }
+   },
+   "template_html": "<footer class=\"tone-dark\" data-header-theme=\"dark\" {{@section}}><div class=\"container\"><div class=\"fgrid\"><div><p class=\"t-display\" data-f=\"cta_text\">{{cta_text}}</p><a class=\"btn link-line\" href=\"{{cta_href}}\" data-f=\"cta_href\"><span data-f=\"cta_label\">{{cta_label}}</span> <span class=\"arr\">&rarr;</span></a></div><div><h4 data-f=\"explore_heading\">{{explore_heading}}</h4><ul>{{#each explore}}<li {{@block}}><a class=\"link-line\" href=\"{{href}}\" data-f=\"href\"><span data-f=\"label\">{{label}}</span></a></li>{{/each}}</ul></div><div><h4 data-f=\"elsewhere_heading\">{{elsewhere_heading}}</h4><ul>{{#each elsewhere}}<li {{@block}}><a class=\"link-line\" href=\"{{href}}\" data-f=\"href\"><span data-f=\"label\">{{label}}</span></a></li>{{/each}}</ul></div></div><div class=\"legal\"><span data-f=\"legal\">{{legal}}</span><span>{{copyright}} <span data-year></span></span></div></div></footer>"
+  },
+  {
+   "definition_key": "pragmatics:page-head",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Page heading",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "eyebrow": {
+      "title": "Eyebrow",
+      "type": "string",
+      "default": "Section"
+     },
+     "heading": {
+      "title": "Heading",
+      "type": "string",
+      "default": "Page heading"
+     },
+     "lead": {
+      "title": "Intro",
+      "type": "string",
+      "default": ""
+     }
+    }
+   },
+   "allowed_blocks_json": [],
+   "max_blocks": 0,
+   "block_schemas": {},
+   "template_html": "<section class=\"page-head\" data-header-theme=\"light\" {{@section}}><div class=\"container\"><p class=\"eyebrow\" data-f=\"eyebrow\">{{eyebrow}}</p><h1 class=\"t-display-xl\" style=\"margin-top:16px\" data-f=\"heading\">{{heading}}</h1><p class=\"t-lead muted\" style=\"margin-top:24px;max-width:640px\" data-f=\"lead\">{{lead}}</p></div></section>"
+  },
+  {
+   "definition_key": "pragmatics:hero-statement",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Hero statement",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "heading": {
+      "title": "Statement",
+      "type": "string",
+      "default": "One clear sentence about what you do and who it is for."
+     },
+     "sub": {
+      "title": "Supporting line",
+      "type": "string",
+      "default": "A second sentence that adds the proof or the promise."
+     },
+     "cta_label": {
+      "title": "Link label",
+      "type": "string",
+      "default": "See the work"
+     },
+     "cta_href": {
+      "title": "Link",
+      "type": "string",
+      "format": "link",
+      "default": "work.html"
+     },
+     "scene_seed": {
+      "title": "Scene variation",
+      "type": "string",
+      "default": "5"
+     }
+    }
+   },
+   "allowed_blocks_json": [],
+   "max_blocks": 0,
+   "block_schemas": {},
+   "template_html": "<section class=\"hero tone-neutral\" data-header-theme=\"light\" {{@section}}><div class=\"hero-field\" aria-hidden=\"true\"><canvas data-scene data-shape=\"hero\" data-seed=\"{{scene_seed}}\"></canvas></div><div class=\"container\"><h1 class=\"t-display-xl\" data-f=\"heading\" data-reveal>{{heading}}</h1><p class=\"t-lead sub\" data-f=\"sub\" data-reveal>{{sub}}</p><a class=\"btn link-line\" href=\"{{cta_href}}\" data-f=\"cta_href\" data-reveal><span data-f=\"cta_label\">{{cta_label}}</span> <span class=\"arr\">&rarr;</span></a></div></section>"
+  },
+  {
+   "definition_key": "pragmatics:work-index",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Work index",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "eyebrow": {
+      "title": "Eyebrow",
+      "type": "string",
+      "default": "Selected work"
+     },
+     "heading": {
+      "title": "Heading",
+      "type": "string",
+      "default": "Work we are proud of."
+     },
+     "filter_all": {
+      "title": "Filter: all label",
+      "type": "string",
+      "default": "All"
+     },
+     "view_label": {
+      "title": "Row link label",
+      "type": "string",
+      "default": "View case study"
+     }
+    }
+   },
+   "allowed_blocks_json": [
+    "items"
+   ],
+   "max_blocks": 24,
+   "block_schemas": {
+    "items": {
+     "label": "Work item",
+     "max": 24,
+     "fields": [
+      {
+       "key": "title",
+       "label": "Title",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      },
+      {
+       "key": "outcome",
+       "label": "One-line outcome",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      },
+      {
+       "key": "tags",
+       "label": "Tags (comma separated)",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      },
+      {
+       "key": "href",
+       "label": "Case study page",
+       "type": "link",
+       "group": "Actions",
+       "default": "#"
+      },
+      {
+       "key": "tone",
+       "label": "Tone",
+       "type": "select",
+       "group": "Style",
+       "options": [
+        "neutral",
+        "dark",
+        "a",
+        "b",
+        "c"
+       ],
+       "default": "a"
+      },
+      {
+       "key": "scene_shape",
+       "label": "Scene shape",
+       "type": "select",
+       "group": "Style",
+       "options": [
+        "orbs",
+        "ring",
+        "pills"
+       ],
+       "default": "orbs"
+      },
+      {
+       "key": "scene_seed",
+       "label": "Scene variation",
+       "type": "text",
+       "group": "Style",
+       "default": "1"
+      }
+     ]
+    }
+   },
+   "template_html": "<section class=\"sec\" data-header-theme=\"light\" {{@section}}><div class=\"container\"><div class=\"head\" data-reveal><p class=\"eyebrow\" data-f=\"eyebrow\">{{eyebrow}}</p><h2 class=\"t-display\" data-f=\"heading\">{{heading}}</h2></div><div class=\"tabs\" data-tabs data-all=\"{{filter_all}}\"></div><div class=\"rows\" id=\"rows\">{{#each items}}<a class=\"row\" href=\"{{href}}\" data-f=\"href\" data-tags=\"{{tags}}\" data-tone=\"{{tone}}\" data-shape=\"{{scene_shape}}\" data-seed=\"{{scene_seed}}\" data-reveal {{@block}}><h3 class=\"t-heading\" data-f=\"title\">{{title}}</h3><p class=\"t-body muted\" data-f=\"outcome\">{{outcome}}</p><p class=\"tags\" data-f=\"tags\">{{tags}}</p><span class=\"go\"><span>{{view_label}}</span> <span class=\"arr\">&rarr;</span></span></a>{{/each}}</div></div></section>"
+  },
+  {
+   "definition_key": "pragmatics:service-tiles",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Service tiles",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "eyebrow": {
+      "title": "Eyebrow",
+      "type": "string",
+      "default": "What we do"
+     },
+     "heading": {
+      "title": "Heading",
+      "type": "string",
+      "default": "Services, in plain words."
+     },
+     "tone": {
+      "title": "Tone",
+      "type": "string",
+      "enum": [
+       "neutral",
+       "dark"
+      ],
+      "default": "neutral"
+     }
+    }
+   },
+   "allowed_blocks_json": [
+    "tiles"
+   ],
+   "max_blocks": 9,
+   "block_schemas": {
+    "tiles": {
+     "label": "Service tile",
+     "max": 9,
+     "fields": [
+      {
+       "key": "title",
+       "label": "Title",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      },
+      {
+       "key": "text",
+       "label": "Description",
+       "type": "textarea",
+       "group": "Content",
+       "default": ""
+      },
+      {
+       "key": "tone",
+       "label": "Tone",
+       "type": "select",
+       "group": "Style",
+       "options": [
+        "neutral",
+        "dark",
+        "a",
+        "b",
+        "c"
+       ],
+       "default": "a"
+      },
+      {
+       "key": "scene_shape",
+       "label": "Scene shape",
+       "type": "select",
+       "group": "Style",
+       "options": [
+        "orbs",
+        "ring",
+        "pills"
+       ],
+       "default": "orbs"
+      },
+      {
+       "key": "scene_seed",
+       "label": "Scene variation",
+       "type": "text",
+       "group": "Style",
+       "default": "1"
+      }
+     ]
+    }
+   },
+   "template_html": "<section class=\"sec {{#is tone dark}}tone-dark{{/is}}\" data-header-theme=\"{{@theme}}\" {{@section}}><div class=\"container\"><div class=\"head\" data-reveal><p class=\"eyebrow\" data-f=\"eyebrow\">{{eyebrow}}</p><h2 class=\"t-display\" data-f=\"heading\">{{heading}}</h2></div><div class=\"tiles\">{{#each tiles}}<article class=\"tile\" data-reveal {{@block}}><div class=\"art tone-{{tone}}\"><canvas data-scene data-shape=\"{{scene_shape}}\" data-seed=\"{{scene_seed}}\" role=\"img\" aria-label=\"Abstract illustration\"></canvas></div><h3 class=\"t-heading\"><span data-f=\"title\">{{title}}</span><span class=\"n\">{{@nn}}</span></h3><p class=\"t-body muted\" data-f=\"text\">{{text}}</p></article>{{/each}}</div></div></section>"
+  },
+  {
+   "definition_key": "pragmatics:logo-wall",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Client wall",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "eyebrow": {
+      "title": "Eyebrow",
+      "type": "string",
+      "default": "Trusted by"
+     },
+     "heading": {
+      "title": "Heading",
+      "type": "string",
+      "default": ""
+     }
+    }
+   },
+   "allowed_blocks_json": [
+    "logos"
+   ],
+   "max_blocks": 16,
+   "block_schemas": {
+    "logos": {
+     "label": "Client name",
+     "max": 16,
+     "fields": [
+      {
+       "key": "label",
+       "label": "Name",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      }
+     ]
+    }
+   },
+   "template_html": "<section class=\"sec-text\" data-header-theme=\"light\" {{@section}}><div class=\"container\"><div class=\"logo-wall-head\" data-reveal><p class=\"eyebrow\" data-f=\"eyebrow\">{{eyebrow}}</p></div><div class=\"wall\" data-reveal>{{#each logos}}<div {{@block}}><span data-f=\"label\">{{label}}</span></div>{{/each}}</div></div></section>"
+  },
+  {
+   "definition_key": "pragmatics:feature-split",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Feature with scene",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "eyebrow": {
+      "title": "Eyebrow",
+      "type": "string",
+      "default": "Platform"
+     },
+     "heading": {
+      "title": "Heading",
+      "type": "string",
+      "default": "A feature worth a closer look."
+     },
+     "body": {
+      "title": "Body",
+      "type": "string",
+      "default": "Two or three sentences that explain the idea and why it matters."
+     },
+     "link_label": {
+      "title": "Link label",
+      "type": "string",
+      "default": "Learn more"
+     },
+     "link_href": {
+      "title": "Link",
+      "type": "string",
+      "format": "link",
+      "default": "about.html"
+     },
+     "tone": {
+      "title": "Tone",
+      "type": "string",
+      "enum": [
+       "neutral",
+       "dark",
+       "a",
+       "b",
+       "c"
+      ],
+      "default": "neutral"
+     },
+     "scene_shape": {
+      "title": "Scene shape",
+      "type": "string",
+      "enum": [
+       "orbs",
+       "ring",
+       "pills"
+      ],
+      "default": "ring"
+     },
+     "scene_seed": {
+      "title": "Scene variation",
+      "type": "string",
+      "default": "9"
+     }
+    }
+   },
+   "allowed_blocks_json": [],
+   "max_blocks": 0,
+   "block_schemas": {},
+   "template_html": "<section class=\"sec alt\" data-header-theme=\"light\" {{@section}}><div class=\"container feature\"><div data-reveal><p class=\"eyebrow\" data-f=\"eyebrow\">{{eyebrow}}</p><h2 class=\"t-display\" style=\"margin-top:12px\" data-f=\"heading\">{{heading}}</h2><p class=\"t-lead muted\" style=\"margin-top:20px;max-width:520px\" data-f=\"body\">{{body}}</p><a class=\"btn link-line\" href=\"{{link_href}}\" data-f=\"link_href\"><span data-f=\"link_label\">{{link_label}}</span> <span class=\"arr\">&rarr;</span></a></div><div class=\"art tone-{{tone}}\" data-reveal><canvas data-scene data-shape=\"{{scene_shape}}\" data-seed=\"{{scene_seed}}\" role=\"img\" aria-label=\"Abstract illustration\"></canvas></div></div></section>"
+  },
+  {
+   "definition_key": "pragmatics:statement",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Statement",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "eyebrow": {
+      "title": "Eyebrow",
+      "type": "string",
+      "default": "Approach"
+     },
+     "text": {
+      "title": "Statement",
+      "type": "string",
+      "default": "A paragraph that says how you work, in the voice you want clients to hear."
+     },
+     "tone": {
+      "title": "Tone",
+      "type": "string",
+      "enum": [
+       "neutral",
+       "dark",
+       "a",
+       "b",
+       "c"
+      ],
+      "default": "dark"
+     }
+    }
+   },
+   "allowed_blocks_json": [],
+   "max_blocks": 0,
+   "block_schemas": {},
+   "template_html": "<section class=\"sec tone-{{tone}}\" data-header-theme=\"{{@theme}}\" {{@section}}><div class=\"container\" data-reveal><p class=\"eyebrow\" data-f=\"eyebrow\">{{eyebrow}}</p><p class=\"t-display\" style=\"margin-top:16px;max-width:1100px\" data-f=\"text\">{{text}}</p></div></section>"
+  },
+  {
+   "definition_key": "pragmatics:value-columns",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Value columns",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "heading": {
+      "title": "Heading",
+      "type": "string",
+      "default": "How we work."
+     }
+    }
+   },
+   "allowed_blocks_json": [
+    "cols"
+   ],
+   "max_blocks": 6,
+   "block_schemas": {
+    "cols": {
+     "label": "Column",
+     "max": 6,
+     "fields": [
+      {
+       "key": "title",
+       "label": "Title",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      },
+      {
+       "key": "text",
+       "label": "Text",
+       "type": "textarea",
+       "group": "Content",
+       "default": ""
+      }
+     ]
+    }
+   },
+   "template_html": "<section class=\"sec\" data-header-theme=\"light\" {{@section}}><div class=\"container\"><div class=\"head\" data-reveal><h2 class=\"t-display\" data-f=\"heading\">{{heading}}</h2></div><div class=\"cols\">{{#each cols}}<div class=\"col\" data-reveal {{@block}}><h3 class=\"t-subheading\" data-f=\"title\">{{title}}</h3><p class=\"t-body muted\" data-f=\"text\">{{text}}</p></div>{{/each}}</div></div></section>"
+  },
+  {
+   "definition_key": "pragmatics:capability-list",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Capability list",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "heading": {
+      "title": "Heading",
+      "type": "string",
+      "default": "Capabilities."
+     }
+    }
+   },
+   "allowed_blocks_json": [
+    "rows"
+   ],
+   "max_blocks": 16,
+   "block_schemas": {
+    "rows": {
+     "label": "Capability",
+     "max": 16,
+     "fields": [
+      {
+       "key": "title",
+       "label": "Title",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      },
+      {
+       "key": "text",
+       "label": "Description",
+       "type": "textarea",
+       "group": "Content",
+       "default": ""
+      },
+      {
+       "key": "tags",
+       "label": "Tags",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      }
+     ]
+    }
+   },
+   "template_html": "<section class=\"sec\" data-header-theme=\"light\" {{@section}}><div class=\"container\"><div class=\"head\" data-reveal><h2 class=\"t-display\" data-f=\"heading\">{{heading}}</h2></div><div>{{#each rows}}<div class=\"cap\" data-reveal {{@block}}><h3 class=\"t-heading\" data-f=\"title\">{{title}}</h3><p class=\"t-body muted\" data-f=\"text\">{{text}}</p><p class=\"tags\" data-f=\"tags\">{{tags}}</p></div>{{/each}}</div></div></section>"
+  },
+  {
+   "definition_key": "pragmatics:product-list",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Product list",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "eyebrow": {
+      "title": "Eyebrow",
+      "type": "string",
+      "default": "Products"
+     },
+     "heading": {
+      "title": "Heading",
+      "type": "string",
+      "default": "Things we make and sell."
+     }
+    }
+   },
+   "allowed_blocks_json": [
+    "products"
+   ],
+   "max_blocks": 12,
+   "block_schemas": {
+    "products": {
+     "label": "Product",
+     "max": 12,
+     "fields": [
+      {
+       "key": "name",
+       "label": "Name",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      },
+      {
+       "key": "text",
+       "label": "Description",
+       "type": "textarea",
+       "group": "Content",
+       "default": ""
+      },
+      {
+       "key": "label",
+       "label": "Link label",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      },
+      {
+       "key": "href",
+       "label": "Link",
+       "type": "link",
+       "group": "Actions",
+       "default": "#"
+      }
+     ]
+    }
+   },
+   "template_html": "<section class=\"sec tone-dark\" data-header-theme=\"dark\" {{@section}}><div class=\"container\"><div class=\"head\" data-reveal><p class=\"eyebrow\" data-f=\"eyebrow\">{{eyebrow}}</p><h2 class=\"t-display\" data-f=\"heading\">{{heading}}</h2></div><div>{{#each products}}<div class=\"prod\" data-reveal {{@block}}><h3 class=\"t-heading\" data-f=\"name\">{{name}}</h3><p class=\"t-body muted\" data-f=\"text\">{{text}}</p><a class=\"link-line\" href=\"{{href}}\" data-f=\"href\"><span data-f=\"label\">{{label}}</span></a></div>{{/each}}</div></div></section>"
+  },
+  {
+   "definition_key": "pragmatics:faq",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Questions",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "eyebrow": {
+      "title": "Eyebrow",
+      "type": "string",
+      "default": "Questions"
+     },
+     "heading": {
+      "title": "Heading",
+      "type": "string",
+      "default": "Before you write to us."
+     }
+    }
+   },
+   "allowed_blocks_json": [
+    "questions"
+   ],
+   "max_blocks": 16,
+   "block_schemas": {
+    "questions": {
+     "label": "Question",
+     "max": 16,
+     "fields": [
+      {
+       "key": "question",
+       "label": "Question",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      },
+      {
+       "key": "answer",
+       "label": "Answer",
+       "type": "textarea",
+       "group": "Content",
+       "default": ""
+      }
+     ]
+    }
+   },
+   "template_html": "<section class=\"sec\" data-header-theme=\"light\" {{@section}}><div class=\"container\"><div class=\"head\" data-reveal><p class=\"eyebrow\" data-f=\"eyebrow\">{{eyebrow}}</p><h2 class=\"t-display\" data-f=\"heading\">{{heading}}</h2></div><div class=\"faq\" data-reveal>{{#each questions}}<div {{@block}}><button type=\"button\" id=\"q{{@n}}\" aria-expanded=\"false\" aria-controls=\"a{{@n}}\"><span class=\"t-subheading\" data-f=\"question\">{{question}}</span><span class=\"ic\"></span></button><div class=\"ans\" id=\"a{{@n}}\" role=\"region\" aria-labelledby=\"q{{@n}}\"><div><p class=\"t-body\" data-f=\"answer\">{{answer}}</p></div></div></div>{{/each}}</div></div></section>"
+  },
+  {
+   "definition_key": "pragmatics:contact-form",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Contact",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "eyebrow": {
+      "title": "Eyebrow",
+      "type": "string",
+      "default": "Contact"
+     },
+     "heading": {
+      "title": "Heading",
+      "type": "string",
+      "default": "Tell us what you want to make."
+     },
+     "lead": {
+      "title": "Intro",
+      "type": "string",
+      "default": "Write a few lines. We reply with questions and a written scope."
+     },
+     "details": {
+      "title": "Contact details",
+      "type": "string",
+      "default": "Your city\nhello@your-domain.example"
+     },
+     "label_name": {
+      "title": "Name label",
+      "type": "string",
+      "default": "Your name"
+     },
+     "label_need": {
+      "title": "Need label",
+      "type": "string",
+      "default": "What do you need"
+     },
+     "label_msg": {
+      "title": "Message label",
+      "type": "string",
+      "default": "What are you making"
+     },
+     "button": {
+      "title": "Button label",
+      "type": "string",
+      "default": "Copy brief"
+     },
+     "msg_empty": {
+      "title": "Message when empty",
+      "type": "string",
+      "default": "Add a few lines about what you are making first."
+     },
+     "msg_ok": {
+      "title": "Message on success",
+      "type": "string",
+      "default": "Brief copied. Paste it into an email or message to us."
+     },
+     "msg_blocked": {
+      "title": "Message when copy is blocked",
+      "type": "string",
+      "default": "Copy was blocked here. Select your text and copy it by hand."
+     },
+     "mailto": {
+      "title": "Send to (optional email address)",
+      "type": "string",
+      "default": ""
+     }
+    }
+   },
+   "allowed_blocks_json": [
+    "needs"
+   ],
+   "max_blocks": 12,
+   "block_schemas": {
+    "needs": {
+     "label": "Option",
+     "max": 12,
+     "fields": [
+      {
+       "key": "label",
+       "label": "Label",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      }
+     ]
+    }
+   },
+   "template_html": "<section class=\"sec alt\" data-header-theme=\"light\" {{@section}}><div class=\"container contact-grid\"><div data-reveal><p class=\"eyebrow\" data-f=\"eyebrow\">{{eyebrow}}</p><h2 class=\"t-display\" style=\"margin-top:12px\" data-f=\"heading\">{{heading}}</h2><p class=\"t-lead muted\" style=\"margin-top:20px;max-width:480px\" data-f=\"lead\">{{lead}}</p><p class=\"t-body\" style=\"margin-top:40px;white-space:pre-line\" data-f=\"details\">{{details}}</p></div><form id=\"brief\" data-reveal data-empty=\"{{msg_empty}}\" data-ok=\"{{msg_ok}}\" data-blocked=\"{{msg_blocked}}\" data-mailto=\"{{mailto}}\" novalidate><label for=\"f-name\"><span data-f=\"label_name\">{{label_name}}</span><input id=\"f-name\" name=\"name\" autocomplete=\"name\"></label><label for=\"f-need\"><span data-f=\"label_need\">{{label_need}}</span><select id=\"f-need\" name=\"need\">{{#each needs}}<option {{@block}}>{{label}}</option>{{/each}}</select></label><label for=\"f-msg\"><span data-f=\"label_msg\">{{label_msg}}</span><textarea id=\"f-msg\" name=\"msg\"></textarea></label><button class=\"pill\" type=\"submit\"><span data-f=\"button\">{{button}}</span> <span>&rarr;</span></button><p class=\"status\" id=\"f-status\" role=\"status\"></p></form></div></section>"
+  },
+  {
+   "definition_key": "pragmatics:case-hero",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Case study hero",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "back_label": {
+      "title": "Back link label",
+      "type": "string",
+      "default": "All work"
+     },
+     "back_href": {
+      "title": "Back link",
+      "type": "string",
+      "format": "link",
+      "default": "work.html"
+     },
+     "client": {
+      "title": "Client",
+      "type": "string",
+      "default": "Client name"
+     },
+     "subtitle": {
+      "title": "Subtitle",
+      "type": "string",
+      "default": "One line on what was made."
+     },
+     "desc": {
+      "title": "Description",
+      "type": "string",
+      "default": "Two or three sentences on the brief and the result."
+     },
+     "services_label": {
+      "title": "Services label",
+      "type": "string",
+      "default": "Services"
+     },
+     "visit_label": {
+      "title": "Visit link label",
+      "type": "string",
+      "default": "Visit site"
+     },
+     "visit_href": {
+      "title": "Visit link",
+      "type": "string",
+      "format": "link",
+      "default": "#"
+     },
+     "tone": {
+      "title": "Tone",
+      "type": "string",
+      "enum": [
+       "neutral",
+       "dark",
+       "a",
+       "b",
+       "c"
+      ],
+      "default": "a"
+     },
+     "scene_shape": {
+      "title": "Scene shape",
+      "type": "string",
+      "enum": [
+       "orbs",
+       "ring",
+       "pills"
+      ],
+      "default": "orbs"
+     },
+     "scene_seed": {
+      "title": "Scene variation",
+      "type": "string",
+      "default": "1"
+     }
+    }
+   },
+   "allowed_blocks_json": [
+    "services"
+   ],
+   "max_blocks": 8,
+   "block_schemas": {
+    "services": {
+     "label": "Service",
+     "max": 8,
+     "fields": [
+      {
+       "key": "label",
+       "label": "Label",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      }
+     ]
+    }
+   },
+   "template_html": "<section class=\"case-hero tone-{{tone}}\" data-header-theme=\"{{@theme}}\" {{@section}}><div class=\"container\"><a class=\"crumb link-line\" href=\"{{back_href}}\" data-f=\"back_href\">&larr; <span data-f=\"back_label\">{{back_label}}</span></a><h1 class=\"t-display-xl\" data-f=\"client\">{{client}}</h1><p class=\"t-lead\" style=\"margin-top:20px;opacity:.85;max-width:640px\" data-f=\"subtitle\">{{subtitle}}</p><div class=\"cv\" style=\"margin-top:48px\"><canvas data-scene data-shape=\"{{scene_shape}}\" data-seed=\"{{scene_seed}}\" role=\"img\" aria-label=\"Abstract illustration\"></canvas></div><div class=\"case-meta\"><div><p class=\"eyebrow\" style=\"color:inherit;opacity:.7\" data-f=\"services_label\">{{services_label}}</p><ul>{{#each services}}<li {{@block}}><span data-f=\"label\">{{label}}</span></li>{{/each}}</ul><a class=\"link-line\" href=\"{{visit_href}}\" data-f=\"visit_href\"><span data-f=\"visit_label\">{{visit_label}}</span> &nearr;</a></div><p class=\"t-lead\" data-f=\"desc\">{{desc}}</p></div></div></section>"
+  },
+  {
+   "definition_key": "pragmatics:case-gallery",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Case gallery",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "tone": {
+      "title": "Tone",
+      "type": "string",
+      "enum": [
+       "none",
+       "neutral",
+       "dark",
+       "a",
+       "b",
+       "c"
+      ],
+      "default": "none"
+     },
+     "layout": {
+      "title": "Layout",
+      "type": "string",
+      "enum": [
+       "g21",
+       "g3"
+      ],
+      "default": "g21"
+     }
+    }
+   },
+   "allowed_blocks_json": [
+    "items"
+   ],
+   "max_blocks": 6,
+   "block_schemas": {
+    "items": {
+     "label": "Image",
+     "max": 6,
+     "fields": [
+      {
+       "key": "scene_shape",
+       "label": "Scene shape",
+       "type": "select",
+       "group": "Style",
+       "options": [
+        "orbs",
+        "ring",
+        "pills"
+       ],
+       "default": "orbs"
+      },
+      {
+       "key": "scene_seed",
+       "label": "Scene variation",
+       "type": "text",
+       "group": "Style",
+       "default": "1"
+      }
+     ]
+    }
+   },
+   "template_html": "<section class=\"blk tone-{{tone}}\" data-header-theme=\"{{@theme}}\" {{@section}}><div class=\"container\"><div class=\"gal {{layout}}\" data-reveal>{{#each items}}<div class=\"it\" {{@block}}><canvas data-scene data-shape=\"{{scene_shape}}\" data-seed=\"{{scene_seed}}\" role=\"img\" aria-label=\"Abstract illustration\"></canvas></div>{{/each}}</div></div></section>"
+  },
+  {
+   "definition_key": "pragmatics:case-text",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Case text",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "heading": {
+      "title": "Heading",
+      "type": "string",
+      "default": "A short heading for this part of the story."
+     },
+     "body": {
+      "title": "Body",
+      "type": "string",
+      "default": "Two or three sentences. Say what was decided and why."
+     },
+     "tone": {
+      "title": "Tone",
+      "type": "string",
+      "enum": [
+       "none",
+       "neutral",
+       "dark",
+       "a",
+       "b",
+       "c"
+      ],
+      "default": "none"
+     }
+    }
+   },
+   "allowed_blocks_json": [],
+   "max_blocks": 0,
+   "block_schemas": {},
+   "template_html": "<section class=\"blk tone-{{tone}}\" data-header-theme=\"{{@theme}}\" {{@section}}><div class=\"container textblk\" data-reveal><h2 class=\"t-display\" data-f=\"heading\">{{heading}}</h2><p class=\"t-lead muted\" data-f=\"body\">{{body}}</p></div></section>"
+  },
+  {
+   "definition_key": "pragmatics:case-media",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Case interface frame",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "mock": {
+      "title": "Interface",
+      "type": "string",
+      "enum": [
+       "site",
+       "dash",
+       "store",
+       "list",
+       "form",
+       "canvas",
+       "cad"
+      ],
+      "default": "site"
+     },
+     "tone": {
+      "title": "Tone",
+      "type": "string",
+      "enum": [
+       "none",
+       "neutral",
+       "dark",
+       "a",
+       "b",
+       "c"
+      ],
+      "default": "a"
+     },
+     "scene_seed": {
+      "title": "Scene variation",
+      "type": "string",
+      "default": "3"
+     }
+    }
+   },
+   "allowed_blocks_json": [],
+   "max_blocks": 0,
+   "block_schemas": {},
+   "template_html": "<section class=\"blk pad-lg tone-{{tone}}\" data-header-theme=\"{{@theme}}\" {{@section}}><div class=\"container\" data-reveal>{{>mock mock}}</div></section>"
+  },
+  {
+   "definition_key": "pragmatics:case-slider",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Case slider",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "tone": {
+      "title": "Tone",
+      "type": "string",
+      "enum": [
+       "none",
+       "neutral",
+       "dark",
+       "a",
+       "b",
+       "c"
+      ],
+      "default": "a"
+     },
+     "slider_label": {
+      "title": "Slider accessible name",
+      "type": "string",
+      "default": "Screens"
+     },
+     "prev_label": {
+      "title": "Previous button name",
+      "type": "string",
+      "default": "Previous screen"
+     },
+     "next_label": {
+      "title": "Next button name",
+      "type": "string",
+      "default": "Next screen"
+     }
+    }
+   },
+   "allowed_blocks_json": [
+    "slides"
+   ],
+   "max_blocks": 8,
+   "block_schemas": {
+    "slides": {
+     "label": "Slide",
+     "max": 8,
+     "fields": [
+      {
+       "key": "caption",
+       "label": "Caption",
+       "type": "text",
+       "group": "Content",
+       "default": ""
+      },
+      {
+       "key": "mock",
+       "label": "Interface",
+       "type": "select",
+       "group": "Style",
+       "options": [
+        "site",
+        "dash",
+        "store",
+        "list",
+        "form",
+        "canvas",
+        "cad"
+       ],
+       "default": "site"
+      }
+     ]
+    }
+   },
+   "template_html": "<section class=\"blk pad-lg tone-{{tone}}\" data-header-theme=\"{{@theme}}\" {{@section}}><div class=\"container\" data-reveal><div class=\"slider\" tabindex=\"0\" aria-label=\"{{slider_label}}\">{{#each slides}}<figure {{@block}}>{{>mock mock}}<figcaption data-f=\"caption\">{{caption}}</figcaption></figure>{{/each}}</div><div class=\"sl-ctl\"><button type=\"button\" data-slide=\"-1\" aria-label=\"{{prev_label}}\">&larr;</button><button type=\"button\" data-slide=\"1\" aria-label=\"{{next_label}}\">&rarr;</button></div></div></section>"
+  },
+  {
+   "definition_key": "pragmatics:case-devices",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Case desktop and phone",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "mock": {
+      "title": "Interface",
+      "type": "string",
+      "enum": [
+       "site",
+       "dash",
+       "store",
+       "list",
+       "form",
+       "canvas",
+       "cad"
+      ],
+      "default": "site"
+     },
+     "tone": {
+      "title": "Tone",
+      "type": "string",
+      "enum": [
+       "none",
+       "neutral",
+       "dark",
+       "a",
+       "b",
+       "c"
+      ],
+      "default": "a"
+     }
+    }
+   },
+   "allowed_blocks_json": [],
+   "max_blocks": 0,
+   "block_schemas": {},
+   "template_html": "<section class=\"blk pad-lg tone-{{tone}}\" data-header-theme=\"{{@theme}}\" {{@section}}><div class=\"container devs\" data-reveal>{{>mock mock}}{{>phone mock}}</div></section>"
+  },
+  {
+   "definition_key": "pragmatics:case-next",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Next case",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "eyebrow": {
+      "title": "Eyebrow",
+      "type": "string",
+      "default": "Next case"
+     },
+     "title": {
+      "title": "Next case title",
+      "type": "string",
+      "default": "Next client"
+     },
+     "outcome": {
+      "title": "One-line outcome",
+      "type": "string",
+      "default": ""
+     },
+     "href": {
+      "title": "Next case page",
+      "type": "string",
+      "format": "link",
+      "default": "work.html"
+     }
+    }
+   },
+   "allowed_blocks_json": [],
+   "max_blocks": 0,
+   "block_schemas": {},
+   "template_html": "<section class=\"tone-dark\" data-header-theme=\"dark\" {{@section}}><a class=\"next container\" href=\"{{href}}\" data-f=\"href\"><p class=\"eyebrow\" data-f=\"eyebrow\">{{eyebrow}}</p><p class=\"t-display-xl\" style=\"margin-top:20px\" data-f=\"title\">{{title}}</p><p class=\"t-lead muted\" style=\"margin-top:12px\" data-f=\"outcome\">{{outcome}}</p></a></section>"
+  },
+  {
+   "definition_key": "pragmatics:not-found",
+   "kind": "section",
+   "origin": "package",
+   "status": "draft",
+   "label": "Page not found",
+   "zone": "BODY",
+   "settings_schema_json": {
+    "type": "object",
+    "properties": {
+     "heading": {
+      "title": "Heading",
+      "type": "string",
+      "default": "Page not found."
+     },
+     "link_label": {
+      "title": "Link label",
+      "type": "string",
+      "default": "Go home"
+     },
+     "link_href": {
+      "title": "Link",
+      "type": "string",
+      "format": "link",
+      "default": "index.html"
+     }
+    }
+   },
+   "allowed_blocks_json": [],
+   "max_blocks": 0,
+   "block_schemas": {},
+   "template_html": "<section class=\"not-found\" data-header-theme=\"light\" {{@section}}><div class=\"container\"><h1 class=\"t-display-xl\" data-f=\"heading\">{{heading}}</h1><a class=\"btn link-line\" href=\"{{link_href}}\" data-f=\"link_href\"><span data-f=\"link_label\">{{link_label}}</span> <span class=\"arr\">&rarr;</span></a></div></section>"
+  }
+ ]
+}

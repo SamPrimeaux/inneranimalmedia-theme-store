@@ -1,0 +1,30 @@
+{
+  "schema": "agentsam.pragmatics.theme.v1",
+  "id": "pragmatics",
+  "name": "Pragmatics",
+  "version": "0.1.0",
+  "note": "Every colour on the site derives from this file. Edit hue/chroma here (or the matching cms_themes.tokens_json row) and the whole site follows; no section carries a colour of its own.",
+  "neutral": { "hue": 250, "chroma": 0.012 },
+  "accents": {
+    "a": { "hue": 275, "chroma": 0.15 },
+    "b": { "hue": 55, "chroma": 0.13 },
+    "c": { "hue": 170, "chroma": 0.1 }
+  },
+  "fonts": {
+    "text": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "display": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "weightMedium": 500,
+    "weightBold": 700
+  },
+  "strings": { "skip": "Skip to content" },
+  "motion": {
+    "easePrimary": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "reveal": "15px",
+    "reducedMotion": "static-beats"
+  },
+  "layout": {
+    "breakpoints": [768, 1250, 1440, 1900, 2560],
+    "gutters": [24, 40, 75, 192],
+    "containerMax": [1400, 1536, 2560]
+  }
+}

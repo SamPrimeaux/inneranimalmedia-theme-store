@@ -1,0 +1,24 @@
+{
+  "schema": "agentsam.prebuild.v1",
+  "id": "pragmatics",
+  "package": "@inneranimalmedia/theme-pragmatics",
+  "version": "0.1.0",
+  "siteRoot": "site",
+  "entrypoint": "index.html",
+  "rootDeployable": true,
+  "portable": true,
+  "materializer": {
+    "export": "@inneranimalmedia/theme-pragmatics/node",
+    "function": "materializePrebuild"
+  },
+  "defaults": {
+    "basePath": "/",
+    "canonicalOrigin": "https://example.com/",
+    "apiBasePath": "/api"
+  },
+  "notes": [
+    "Static site payload is shipped in this package.",
+    "All links and assets are relative, so the site works from any base path.",
+    "Backend capabilities are supplied by the host and are never simulated by the package."
+  ]
+}
